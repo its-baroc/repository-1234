@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'DM Sans', 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: #FAFAFA;
+    color: #1A1A1A;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Hide horizontal scrollbar on the sticky category bar while preserving touch/wheel scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

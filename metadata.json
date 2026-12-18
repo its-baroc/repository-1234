@@ -1,0 +1,8 @@
+{
+  "name": "Baroc Hotel Menu",
+  "description": "Mobile-first digital QR menu for Baroc Hotel in Welkite featuring breakfast, traditional Ethiopian dishes, burgers, pizza, fresh juices, and beverages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
