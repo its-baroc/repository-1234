@@ -115,12 +115,7 @@ export default function App() {
           const nameAmMatch = item.nameAm
             .toLowerCase()
             .includes(normalizedQuery);
-          const tagMatch = item.tags?.some(
-            (tag) =>
-              tag.en.toLowerCase().includes(normalizedQuery) ||
-              tag.am.toLowerCase().includes(normalizedQuery),
-          );
-          return nameEnMatch || nameAmMatch || tagMatch;
+          return nameEnMatch || nameAmMatch;
         });
 
         return {

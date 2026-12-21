@@ -24,9 +24,9 @@ const CATEGORY_MEDIA: Record<string, CategoryMedia> = {
   },
   juices: {
     src: '/src/assets/images/drinks_fresh_juices_1797592759278.jpg',
-    alt: 'Freshly squeezed mango, papaya, and layered avocado juices',
-    caption: 'Fresh Juices · Mango, Papaya & Avocado',
-    captionAm: 'ትኩስ ጁስ · ማንጎ፣ ፓፓያና አቮካዶ',
+    alt: 'Mango, papaya, and layered avocado juices',
+    caption: 'Juices',
+    captionAm: 'ጁስ',
   },
   sandwiches: {
     src: '/src/assets/images/dish_club_sandwich_1797592757854.jpg',
@@ -149,13 +149,6 @@ export function MenuSection({
                 <h3 className="text-base font-semibold leading-snug text-[#1A1A1A]">
                   {lang === 'am' ? item.nameAm : item.name}
                 </h3>
-                {item.tags && item.tags.length > 0 && (
-                  <p className="mt-1 text-xs font-medium tracking-wide text-[#1B4332]">
-                    {item.tags
-                      .map((tag) => (lang === 'am' ? tag.am : tag.en))
-                      .join(' · ')}
-                  </p>
-                )}
               </div>
 
               <div className="shrink-0 text-right">
