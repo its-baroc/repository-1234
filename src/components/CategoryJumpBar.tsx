@@ -41,7 +41,7 @@ export function CategoryJumpBar({
 
   return (
     <nav
-      aria-label={lang === 'am' ? 'የምግብ ክፍሎች' : 'Menu categories'}
+      aria-label={lang === 'am' ? 'የምናሌ ክፍሎች' : 'Menu categories'}
       className="sticky top-0 z-30 border-b border-neutral-200 bg-[#FAFAFA]/95 backdrop-blur-sm"
     >
       <div className="mx-auto max-w-4xl">

@@ -43,13 +43,15 @@ export function MenuFooter({ info, lang }: MenuFooterProps) {
             </div>
             <div>
               <span className="font-semibold text-[#1A1A1A]">
-                {isAm ? 'ኢሜይል፦ ' : 'Email: '}
+                {isAm ? 'ቲክቶክ፦ ' : 'TikTok: '}
               </span>
               <a
-                href={`mailto:${info.email}`}
-                className="inline-flex min-h-[44px] items-center text-[#1B4332] underline decoration-[#1B4332]/40 underline-offset-4 hover:decoration-[#1B4332]"
+                href={info.tiktok.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center font-medium text-[#1B4332] underline decoration-[#1B4332]/40 underline-offset-4 hover:decoration-[#1B4332]"
               >
-                {info.email}
+                {info.tiktok.handle}
               </a>
             </div>
           </div>
@@ -70,19 +72,6 @@ export function MenuFooter({ info, lang }: MenuFooterProps) {
                   </a>
                 ))}
               </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs text-[#525252]">
-              {info.socials.map((social, idx) => (
-                <span key={social.label}>
-                  {idx > 0 && (
-                    <span className="mr-2" aria-hidden="true">
-                      ·
-                    </span>
-                  )}
-                  {social.label}: {social.value}
-                </span>
-              ))}
             </div>
           </div>
         </div>

@@ -9,69 +9,71 @@ interface CategoryMedia {
   captionAm: string;
 }
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 const CATEGORY_MEDIA: Record<string, CategoryMedia> = {
   breakfast: {
-    src: '/assets/aistudio/breakfast_5027ad04.jpg',
+    src: `${BASE_URL}assets/optimized/breakfast.webp`,
     alt: 'Golden Ethiopian Fetira flatbread served with pure honey',
     caption: 'Breakfast & Classics · Fetira, Chechebsa & Fresh Eggs',
     captionAm: 'ቁርስና ክላሲክ ምግቦች · ፈጢራ፣ ጨጨብሳና እንቁላል',
   },
   burgers: {
-    src: '/assets/aistudio/Gemini_Generated_Image_859ac477655153ca_71d5c190.jpeg',
+    src: `${BASE_URL}assets/optimized/burgers.webp`,
     alt: 'Freshly grilled burger cut in halves with golden fries',
     caption: 'Burgers · Freshly grilled with fries',
     captionAm: 'በርገር · በትኩሱ የተጠበሰ',
   },
   juices: {
-    src: '/src/assets/images/drinks_fresh_juices_1797592759278.jpg',
-    alt: 'Mango, papaya, and layered avocado juices',
+    src: `${BASE_URL}assets/optimized/juices.webp`,
+    alt: 'Mango, papaya, and layered avocado juices in a sunlit Ethiopian café',
     caption: 'Juices',
     captionAm: 'ጁስ',
   },
   sandwiches: {
-    src: '/src/assets/images/dish_club_sandwich_1797592757854.jpg',
+    src: `${BASE_URL}assets/optimized/sandwiches.webp`,
     alt: 'Toasted triple-decker club sandwich served with french fries',
     caption: 'Club Sandwich & Sandwiches',
     captionAm: 'ክለብ ሳንድዊችና ቺፕስ',
   },
   pizza: {
-    src: '/assets/aistudio/pizza_0161f842.jpg',
-    alt: 'Freshly baked sliced pizza with vegetables and cheese',
+    src: `${BASE_URL}assets/optimized/pizza.webp`,
+    alt: 'Overhead freshly baked sliced pizza with mozzarella, peppers, onions, olives, and herbs on dark slate',
     caption: 'House Pizza · Baked fresh to order',
     captionAm: 'ፒዛ · በትኩሱ የተጋገረ',
   },
   'baroc-special-foods': {
-    src: '/src/assets/images/dish_shekla_kitfo_1797590359361.jpg',
-    alt: 'Sizzling Shekla Tibs in a clay pot next to Kitfo with ayib cheese and gomen on injera',
+    src: `${BASE_URL}assets/optimized/shekla.webp`,
+    alt: 'Sizzling Ethiopian Shekla Tibs in a traditional clay pot with onions and green chili',
     caption: 'Baroc Special Foods · Traditional Shekla Tibs & Kitfo',
     captionAm: 'የባሮክ ልዩ ምግቦች · ሸክላ ጥብስና ክትፎ',
   },
   'fasting-dishes': {
-    src: '/src/assets/images/dish_beyaynetu_fasting_1797590358388.jpg',
+    src: `${BASE_URL}assets/optimized/beyaynetu.webp`,
     alt: 'Traditional Ethiopian Beyaynet fasting combo platter on fresh injera',
     caption: 'Fasting Dishes · Beyaynet (Fasting Combo) & Stews',
     captionAm: 'የጾም ምግቦች · በያይነትና የጾም ወጦች',
   },
   'hot-beverages': {
-    src: '/src/assets/images/drinks_ethiopian_coffee_1797592758654.jpg',
+    src: `${BASE_URL}assets/optimized/coffee.webp`,
     alt: 'Traditional Ethiopian clay jebena pouring coffee into finjal cups',
     caption: 'Traditional Jebena Buna & Hot Drinks',
     captionAm: 'የጀበና ቡናና ትኩስ መጠጦች',
   },
   beer: {
-    src: '/src/assets/images/drinks_ethiopian_beer_1797592759868.jpg',
-    alt: 'Chilled beer bottles and cold foaming glass on wooden bar table',
+    src: `${BASE_URL}assets/optimized/beer.webp`,
+    alt: 'Chilled Harar, Dashen, and Habesha Cold Gold beer bottles beside a cold foaming glass in an Ethiopian lounge',
     caption: 'Chilled Beer Selection',
     captionAm: 'ቀዝቃዛ ቢራዎች',
   },
   wine: {
-    src: '/assets/aistudio/wine_b82bcf3d.jpg',
+    src: `${BASE_URL}assets/optimized/wine.webp`,
     alt: 'Red wine bottle with wine glass, dark grapes, and corkscrew',
     caption: 'Wine Selection',
     captionAm: 'የወይን ምርጫዎች',
   },
   whisky: {
-    src: '/assets/aistudio/whiskyyyyy_b3356ced.jpg',
+    src: `${BASE_URL}assets/optimized/whisky.webp`,
     alt: 'Amber whisky pouring into a glass on rustic wood',
     caption: 'Whisky & Lounge Spirits',
     captionAm: 'ውስኪና ሌሎች መጠጦች',

@@ -18,15 +18,16 @@ export function DishPhotoBanner({
 
   return (
     <figure className="mb-4 overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-sm">
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F4F1EA] sm:aspect-[21/9]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F4F1EA]">
         {!hasError ? (
           <img
             src={src}
             alt={alt}
             loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setHasError(true)}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-center"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#F4F1EA] via-[#EFEAE0] to-[#E5DEC9] px-4 text-center">

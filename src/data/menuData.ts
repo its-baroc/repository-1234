@@ -27,12 +27,11 @@ export interface HotelInfo {
   wifiNameAm: string;
   openingHours: string;
   openingHoursAm: string;
-  email: string;
   phones: string[];
-  socials: {
-    label: string;
-    value: string;
-  }[];
+  tiktok: {
+    handle: string;
+    url: string;
+  };
 }
 
 export const hotelInfo: HotelInfo = {
@@ -48,13 +47,11 @@ export const hotelInfo: HotelInfo = {
   wifiNameAm: 'የባሮክ ሆቴል እንግዳ ዋይ-ፋይ (የይለፍ ቃል ከእንግዳ መቀበያ ይጠይቁ)',
   openingHours: 'Daily · 6:30 AM – 11:00 PM',
   openingHoursAm: 'በየቀኑ · ከጠዋቱ 12:30 – ከምሽቱ 5:00',
-  email: 'barochotelw@gmail.com',
-  phones: ['0914383809', '0917383835', '0917478389', '0939494999'],
-  socials: [
-    { label: 'Google', value: 'Baroc Hotel' },
-    { label: 'TikTok', value: '@BarocHoteltiktok' },
-    { label: 'Facebook', value: 'Barochotelwelkite' },
-  ],
+  phones: ['0914383809', '0917383835', '0917478389', '0939494999', '0911730731'],
+  tiktok: {
+    handle: '@barochotelwelkite',
+    url: 'https://www.tiktok.com/@barochotelwelkite',
+  },
 };
 
 export const menuData: MenuCategory[] = [
@@ -63,8 +60,8 @@ export const menuData: MenuCategory[] = [
     title: 'Breakfast & Classics',
     titleAm: 'ቁርስና ክላሲክ ምግቦች',
     items: [
-      { id: 'scramble-egg', name: 'Scrambled Egg', nameAm: 'የተጠበሰ እንቁላል', price: '400' },
-      { id: 'egg-with-meat', name: 'Egg With Meat', nameAm: 'እንቁላል በስጋ', price: '700' },
+      { id: 'scramble-egg', name: 'Scrambled Eggs', nameAm: 'የተጠበሰ እንቁላል', price: '400' },
+      { id: 'egg-with-meat', name: 'Egg With Meat', nameAm: 'እንቁላል በሥጋ', price: '700' },
       { id: 'fetira-with-honey', name: 'Fetira With Honey', nameAm: 'ፈጢራ በማር', price: '300' },
       { id: 'fetira-with-honey-egg', name: 'Fetira With Honey + Egg', nameAm: 'ፈጢራ በማርና እንቁላል', price: '500' },
       { id: 'speacial-fetira', name: 'Special Fetira', nameAm: 'ስፔሻል ፈጢራ', price: '700' },
@@ -81,8 +78,8 @@ export const menuData: MenuCategory[] = [
       { id: 'pancake', name: 'Pancake', nameAm: 'ፓንኬክ', price: '300' },
       { id: 'dulet', name: 'Dulet', nameAm: 'ዱለት', price: '600' },
       { id: 'firfir-with-butter', name: 'Firfir With Butter', nameAm: 'ፍርፍር በቅቤ', price: '400' },
-      { id: 'spaghetti-with-meat', name: 'Spaghetti With Meat', nameAm: 'ስፓጌቲ በስጋ', price: '700' },
-      { id: 'rice-with-meat', name: 'Rice With Meat', nameAm: 'ሩዝ በስጋ', price: '700' },
+      { id: 'spaghetti-with-meat', name: 'Spaghetti With Meat', nameAm: 'ስፓጌቲ በሥጋ', price: '700' },
+      { id: 'rice-with-meat', name: 'Rice With Meat', nameAm: 'ሩዝ በሥጋ', price: '700' },
     ],
   },
   {
@@ -101,7 +98,7 @@ export const menuData: MenuCategory[] = [
       { id: 'spaghetti-with-tuna', name: 'Spaghetti With Tuna', nameAm: 'ስፓጌቲ በቱና', price: '500' },
       { id: 'rice-with-tuna', name: 'Rice With Tuna', nameAm: 'ሩዝ በቱና', price: '500' },
       { id: 'cooked-vegetable', name: 'Cooked Vegetables', nameAm: 'የተቀቀለ አትክልት', price: '300' },
-      { id: 'habesha-gomen-tibs', name: 'Habesha Gomen Tibs', nameAm: 'የሀበሻ ጎመን ጥብስ', price: '400' },
+      { id: 'habesha-gomen-tibs', name: 'Habesha Gomen Tibs', nameAm: 'የሐበሻ ጎመን ጥብስ', price: '400' },
     ],
   },
   {
@@ -111,7 +108,7 @@ export const menuData: MenuCategory[] = [
     items: [
       { id: 'baroc-special-burger', name: 'Baroc Special Burger', nameAm: 'ባሮክ ስፔሻል በርገር', price: '1000' },
       { id: 'cheese-burger', name: 'Cheese Burger', nameAm: 'ቺዝ በርገር', price: '1000' },
-      { id: 'beef-burger', name: 'Beef Burger', nameAm: 'ቢፍ በርገር (የስጋ)', price: '700' },
+      { id: 'beef-burger', name: 'Beef Burger', nameAm: 'ቢፍ በርገር (የሥጋ)', price: '700' },
       { id: 'double-burger', name: 'Double Burger', nameAm: 'ደብል በርገር', price: '1200' },
     ],
   },
@@ -136,7 +133,7 @@ export const menuData: MenuCategory[] = [
       { id: 'mango-juice', name: 'Mango Juice', nameAm: 'ማንጎ ጁስ', price: '200' },
       { id: 'avocado-juice', name: 'Avocado Juice', nameAm: 'አቮካዶ ጁስ', price: '200' },
       { id: 'mixed-juice', name: 'Mixed Juice', nameAm: 'ሚክስድ ጁስ (ድብልቅ)', price: '200' },
-      { id: 'habab-juice', name: 'Habab Juice (Watermelon Juice)', nameAm: 'ሀባብ ጁስ', price: '200' },
+      { id: 'habab-juice', name: 'Habhab Juice (Watermelon Juice)', nameAm: 'ሐብሐብ ጁስ', price: '200' },
       { id: 'special-juice', name: 'Special Juice', nameAm: 'ስፔሻል ጁስ', price: '300' },
     ],
   },
@@ -158,7 +155,7 @@ export const menuData: MenuCategory[] = [
     titleAm: 'ሾርባ',
     items: [
       { id: 'vegetable-soup', name: 'Vegetable Soup', nameAm: 'የአትክልት ሾርባ', price: '100' },
-      { id: 'meat-soup', name: 'Meat Soup', nameAm: 'የስጋ ሾርባ', price: '200' },
+      { id: 'meat-soup', name: 'Meat Soup', nameAm: 'የሥጋ ሾርባ', price: '200' },
     ],
   },
   {
@@ -170,7 +167,7 @@ export const menuData: MenuCategory[] = [
       { id: 'baroc-special-pizza-mini', name: 'Baroc Special Pizza (Mini Size)', nameAm: 'ባሮክ ስፔሻል ፒዛ (ትንሽ)', price: '700' },
       { id: 'vegetable-pizza', name: 'Vegetable Pizza', nameAm: 'የአትክልት ፒዛ', price: '400' },
       { id: 'tuna-pizza', name: 'Tuna Pizza', nameAm: 'ቱና ፒዛ', price: '800' },
-      { id: 'meat-pizza', name: 'Meat Pizza', nameAm: 'የስጋ ፒዛ', price: '800' },
+      { id: 'meat-pizza', name: 'Meat Pizza', nameAm: 'የሥጋ ፒዛ', price: '800' },
       { id: 'cheese-pizza', name: 'Cheese Pizza', nameAm: 'ቺዝ ፒዛ', price: '800' },
     ],
   },
@@ -231,12 +228,12 @@ export const menuData: MenuCategory[] = [
   {
     id: 'soft-drinks',
     title: 'Soft Drinks & Water',
-    titleAm: 'ለስላሳ መጠጥና ውሃ',
+    titleAm: 'ለስላሳ መጠጥና ውኃ',
     items: [
       { id: 'soft-drink', name: 'Soft Drink', nameAm: 'ለስላሳ መጠጥ', price: '70' },
-      { id: 'ambo-mineral-water', name: 'Ambo Mineral Water', nameAm: 'አምቦ ውሃ', price: '70' },
-      { id: 'water-05l', name: '0.5 Liter Water', nameAm: 'ግማሽ ሊትር ውሃ', price: '40' },
-      { id: 'water-1l', name: '1 Liter Water', nameAm: '1 ሊትር ውሃ', price: '50' },
+      { id: 'ambo-mineral-water', name: 'Ambo Mineral Water', nameAm: 'አምቦ ውኃ', price: '70' },
+      { id: 'water-05l', name: '0.5 Liter Water', nameAm: 'ግማሽ ሊትር ውኃ', price: '40' },
+      { id: 'water-1l', name: '1 Liter Water', nameAm: '1 ሊትር ውኃ', price: '50' },
     ],
   },
   {
@@ -256,7 +253,7 @@ export const menuData: MenuCategory[] = [
     title: 'Wine',
     titleAm: 'ወይን',
     items: [
-      { id: 'kamila', name: 'Kamila', nameAm: 'ካሚላ', price: '1200' },
+      { id: 'kamila', name: 'Kemila', nameAm: 'ካሚላ', price: '1200' },
       { id: 'axumit-big', name: 'Axumit (Big)', nameAm: 'አክሱሚት (ትልቅ)', price: '1200' },
       { id: 'gouder-big', name: 'Gouder (Big)', nameAm: 'ጉደር (ትልቅ)', price: '800' },
       { id: 'awash-big', name: 'Awash (Big)', nameAm: 'አዋሽ (ትልቅ)', price: '800' },

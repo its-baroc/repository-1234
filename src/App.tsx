@@ -17,6 +17,8 @@ interface HighlightCard {
   imageAlt: string;
 }
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 const VISUAL_HIGHLIGHTS: HighlightCard[] = [
   {
     categoryId: 'baroc-special-foods',
@@ -24,8 +26,8 @@ const VISUAL_HIGHLIGHTS: HighlightCard[] = [
     labelAm: 'የባሮክ ልዩ ምግቦች',
     subtitle: 'Shekla Tibs & Kitfo',
     subtitleAm: 'ሸክላ ጥብስና ክትፎ',
-    imageSrc: '/src/assets/images/dish_shekla_kitfo_1797590359361.jpg',
-    imageAlt: 'Sizzling Shekla Tibs in a clay pot with Kitfo, ayib cheese, and gomen',
+    imageSrc: `${BASE_URL}assets/optimized/thumb-shekla.webp`,
+    imageAlt: 'Sizzling Ethiopian Shekla Tibs in a traditional clay pot',
   },
   {
     categoryId: 'fasting-dishes',
@@ -33,7 +35,7 @@ const VISUAL_HIGHLIGHTS: HighlightCard[] = [
     labelAm: 'የጾም ምግቦች',
     subtitle: 'Beyaynet & Shiro',
     subtitleAm: 'በያይነትና ሽሮ',
-    imageSrc: '/src/assets/images/dish_beyaynetu_fasting_1797590358388.jpg',
+    imageSrc: `${BASE_URL}assets/optimized/thumb-beyaynetu.webp`,
     imageAlt: 'Traditional Ethiopian Beyaynet fasting combo platter on injera',
   },
   {
@@ -42,7 +44,7 @@ const VISUAL_HIGHLIGHTS: HighlightCard[] = [
     labelAm: 'ቁርስ',
     subtitle: 'Fetira & Chechebsa',
     subtitleAm: 'ፈጢራና ጨጨብሳ',
-    imageSrc: '/assets/aistudio/breakfast_5027ad04.jpg',
+    imageSrc: `${BASE_URL}assets/optimized/thumb-breakfast.webp`,
     imageAlt: 'Golden Ethiopian Fetira flatbread with pure honey',
   },
   {
@@ -51,7 +53,7 @@ const VISUAL_HIGHLIGHTS: HighlightCard[] = [
     labelAm: 'ጀበና ቡና',
     subtitle: 'Coffee & Tea',
     subtitleAm: 'ቡናና ሻይ',
-    imageSrc: '/src/assets/images/drinks_ethiopian_coffee_1797592758654.jpg',
+    imageSrc: `${BASE_URL}assets/optimized/thumb-coffee.webp`,
     imageAlt: 'Traditional Ethiopian clay jebena pouring coffee into finjal cups',
   },
   {
@@ -60,7 +62,7 @@ const VISUAL_HIGHLIGHTS: HighlightCard[] = [
     labelAm: 'በርገር',
     subtitle: 'Grilled & Fries',
     subtitleAm: 'በትኩሱ የተጠበሰ',
-    imageSrc: '/assets/aistudio/Gemini_Generated_Image_859ac477655153ca_71d5c190.jpeg',
+    imageSrc: `${BASE_URL}assets/optimized/thumb-burgers.webp`,
     imageAlt: 'Freshly grilled burger with melted cheese and fries',
   },
   {
@@ -69,8 +71,8 @@ const VISUAL_HIGHLIGHTS: HighlightCard[] = [
     labelAm: 'ፒዛ',
     subtitle: 'Oven Baked',
     subtitleAm: 'በትኩሱ የተጋገረ',
-    imageSrc: '/assets/aistudio/pizza_0161f842.jpg',
-    imageAlt: 'Sliced pizza with melted mozzarella and vegetables',
+    imageSrc: `${BASE_URL}assets/optimized/thumb-pizza.webp`,
+    imageAlt: 'Overhead freshly baked sliced pizza with melted mozzarella and vegetables on dark slate',
   },
   {
     categoryId: 'sandwiches',
@@ -78,7 +80,7 @@ const VISUAL_HIGHLIGHTS: HighlightCard[] = [
     labelAm: 'ክለብ ሳንድዊች',
     subtitle: 'Toasted & Fries',
     subtitleAm: 'ሳንድዊችና ቺፕስ',
-    imageSrc: '/src/assets/images/dish_club_sandwich_1797592757854.jpg',
+    imageSrc: `${BASE_URL}assets/optimized/thumb-sandwiches.webp`,
     imageAlt: 'Triple-decker toasted club sandwich with french fries',
   },
 ];
@@ -253,8 +255,10 @@ export default function App() {
             <div className="relative h-44 w-full sm:h-52">
               {!heroImgError ? (
                 <img
-                  src="/src/assets/images/hero_traditional_dining_1797590359965.jpg"
+                  src={`${BASE_URL}assets/optimized/hero.webp`}
                   alt="Traditional Ethiopian dining table with clay jebena, injera platter, and sizzling tibs"
+                  fetchPriority="high"
+                  decoding="sync"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgError(true)}
                   className="h-full w-full object-cover"
@@ -336,10 +340,12 @@ export default function App() {
               <p className="mt-2 text-xs text-[#525252]" aria-live="polite">
                 {totalMatchingItems === 0
                   ? isAm
-                    ? `"${searchQuery.trim()}" የሚል ምግብ አልተገኘም`
-                    : `No dishes found for "${searchQuery.trim()}"`
+                    ? `"${searchQuery.trim()}" የሚል ምግብ ወይም መጠጥ አልተገኘም`
+                    : `No dishes or drinks found for "${searchQuery.trim()}"`
                   : isAm
-                    ? `"${searchQuery.trim()}" ጋር የሚዛመዱ ${totalMatchingItems} ዓይነቶች ተገኝተዋል`
+                    ? totalMatchingItems === 1
+                      ? `ከ"${searchQuery.trim()}" ጋር የሚዛመድ 1 ዓይነት ተገኝቷል`
+                      : `ከ"${searchQuery.trim()}" ጋር የሚዛመዱ ${totalMatchingItems} ዓይነቶች ተገኝተዋል`
                     : `Showing ${totalMatchingItems} ${
                         totalMatchingItems === 1 ? 'item' : 'items'
                       } matching "${searchQuery.trim()}"`}
@@ -365,6 +371,7 @@ export default function App() {
                           <img
                             src={item.imageSrc}
                             alt={item.imageAlt}
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             onError={() =>
                               setHighlightErrors((prev) => ({
@@ -429,7 +436,7 @@ export default function App() {
         ) : (
           <div className="my-12 rounded-2xl border border-neutral-200 bg-white px-6 py-10 text-center">
             <p className="font-display text-lg font-semibold text-[#1A1A1A]">
-              {isAm ? 'ተዛማጅ ምግብ አልተገኘም' : 'No matching menu items'}
+              {isAm ? 'ተዛማጅ ምግብ ወይም መጠጥ አልተገኘም' : 'No matching menu items'}
             </p>
             <p className="mt-1.5 text-sm text-[#525252]">
               {isAm
